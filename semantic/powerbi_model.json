@@ -1,0 +1,103 @@
+{
+  "name": "Executive Mortgage BI Semantic Model",
+  "synthetic": true,
+  "tables": [
+    {
+      "name": "mart_mortgage_applications",
+      "columns": [
+        {
+          "name": "application_id",
+          "dataType": "string"
+        },
+        {
+          "name": "cohort_quarter",
+          "dataType": "string"
+        },
+        {
+          "name": "income_band",
+          "dataType": "string"
+        },
+        {
+          "name": "annual_income",
+          "dataType": "double"
+        },
+        {
+          "name": "loan_amount",
+          "dataType": "double"
+        },
+        {
+          "name": "property_value",
+          "dataType": "double"
+        },
+        {
+          "name": "ltv_pct",
+          "dataType": "double"
+        },
+        {
+          "name": "dti_pct",
+          "dataType": "double"
+        },
+        {
+          "name": "dti_risk_bucket",
+          "dataType": "string"
+        },
+        {
+          "name": "minority_population_pct_nearby",
+          "dataType": "double"
+        },
+        {
+          "name": "region",
+          "dataType": "string"
+        }
+      ]
+    },
+    {
+      "name": "mart_process_stages",
+      "columns": [
+        {
+          "name": "application_id",
+          "dataType": "string"
+        },
+        {
+          "name": "stage",
+          "dataType": "string"
+        },
+        {
+          "name": "duration_days",
+          "dataType": "double"
+        },
+        {
+          "name": "status",
+          "dataType": "string"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "fromTable": "mart_process_stages",
+      "fromColumn": "application_id",
+      "toTable": "mart_mortgage_applications",
+      "toColumn": "application_id",
+      "cardinality": "many-to-one"
+    }
+  ],
+  "measures": [
+    {
+      "name": "Average Loan-to-Value (LTV)",
+      "expression": "AVERAGE(mart_mortgage_applications[ltv_pct])"
+    },
+    {
+      "name": "Average Debt-to-Income (DTI)",
+      "expression": "AVERAGE(mart_mortgage_applications[dti_pct])"
+    },
+    {
+      "name": "Applications",
+      "expression": "COUNTROWS(mart_mortgage_applications)"
+    },
+    {
+      "name": "Average Stage Days",
+      "expression": "AVERAGE(mart_process_stages[duration_days])"
+    }
+  ]
+}
