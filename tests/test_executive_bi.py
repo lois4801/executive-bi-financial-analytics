@@ -13,6 +13,7 @@ from executive_bi_financial_analytics import (
     write_semantic_exports,
 )
 from executive_bi_financial_analytics.analytics import dti_bucket, dti_risk_buckets, ltv_segment, process_bottlenecks, cohort_kpis
+from executive_bi_financial_analytics.cli import build_report, main
 from executive_bi_financial_analytics.schemas import MortgageApplication
 
 
@@ -93,12 +94,19 @@ def test_semantic_exports(tmp_path):
     assert tableau["synthetic"] is True
     assert "vw_looker_ltv_by_income_band" in (tmp_path / "looker_views.sql").read_text()
 
-def test_report_income_leads_ranked():
-    from executive_bi_financial_analytics.analytics import income_leads
-    from executive_bi_financial_analytics.generator import generate_mortgages
 
-    leads = income_leads(generate_mortgages(seed=42))
-    ranks = [r["rank"] for r in leads]
+def test_cli_outputs(tmp_path, capsys):
+    assert main(["--out", str(tmp_path), "--format", "json"]) == 0
+    payload = json.loads((tmp_path / "executive_bi_report.json").read_text())
+    assert payload["synthetic"] is True
+    assert (tmp_path / "semantic" / "tableau_schema.yaml").exists()
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["application_count"] == 800
+
+
+def test_report_income_leads_ranked():
+    report = build_report(seed=42)
+    ranks = [r["rank"] for r in report.income_leads]
     assert ranks == list(range(1, len(ranks) + 1))
-    counts = [r["applications"] for r in leads]
+    counts = [r["applications"] for r in report.income_leads]
     assert counts == sorted(counts, reverse=True)
