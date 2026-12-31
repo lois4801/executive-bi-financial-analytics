@@ -1,0 +1,33 @@
+# Tableau semantic schema for the synthetic executive mortgage dataset.
+datasource: synthetic_executive_mortgage_bi
+synthetic: true
+tables:
+  - name: mart_mortgage_applications
+    fields:
+      - { name: application_id, role: dimension, type: string }
+      - { name: cohort_quarter, role: dimension, type: string }
+      - { name: income_band, role: dimension, type: string }
+      - { name: region, role: dimension, type: string }
+      - { name: dti_risk_bucket, role: dimension, type: string }
+      - { name: annual_income, role: measure, type: float, aggregation: avg }
+      - { name: loan_amount, role: measure, type: float, aggregation: sum }
+      - { name: property_value, role: measure, type: float, aggregation: sum }
+      - { name: ltv_pct, role: measure, type: float, aggregation: avg }
+      - { name: dti_pct, role: measure, type: float, aggregation: avg }
+      - { name: minority_population_pct_nearby, role: measure, type: float, aggregation: avg }
+  - name: mart_process_stages
+    fields:
+      - { name: stage, role: dimension, type: string }
+      - { name: status, role: dimension, type: string }
+      - { name: duration_days, role: measure, type: float, aggregation: avg }
+relationships:
+  - from: mart_process_stages.application_id
+    to: mart_mortgage_applications.application_id
+    cardinality: many-to-one
+calculated_fields:
+  - name: Loan-to-Value (LTV) Segment
+    formula: >-
+      IF [ltv_pct] < 60 THEN 'Low LTV (<60%)'
+      ELSEIF [ltv_pct] < 80 THEN 'Standard LTV (60-80%)'
+      ELSEIF [ltv_pct] <= 95 THEN 'High LTV (80-95%)'
+      ELSE 'Very High LTV (>95%)' END
