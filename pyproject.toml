@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "executive-bi-financial-analytics"
+version = "0.1.0"
+description = "Strictly synthetic executive Business Intelligence (BI) and mortgage exploratory analytics: Loan-to-Value (LTV) by income band, debt-to-income risk buckets, process bottleneck metrics, cohort rollups, and Tableau, Power BI, and Looker Studio semantic schemas."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Jay Lois", email = "lois4801@gmail.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyyaml>=6.0"]
+
+[project.scripts]
+executive-bi = "executive_bi_financial_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
