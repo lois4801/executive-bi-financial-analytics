@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Executive BI &amp; Financial Analytics">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A1210"/><stop offset="100%" stop-color="#2D1E19"/></linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#6EE7B7"/></linearGradient>
+    <radialGradient id="orbGlow" cx="78%" cy="42%" r="48%"><stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/><stop offset="60%" stop-color="#6EE7B7" stop-opacity="0.06"/><stop offset="100%" stop-color="#1A1210" stop-opacity="0"/></radialGradient>
+    <pattern id="microGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="22" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#microGrid)"/>
+  <rect width="1200" height="360" rx="22" fill="url(#orbGlow)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar)"/>
+  <rect x="56" y="48" width="348" height="28" rx="14" fill="#D4AF37" fill-opacity="0.16" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="72" cy="62" r="4" fill="#D4AF37"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/></circle>
+  <text x="84" y="66" fill="#D4AF37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">ANALYTICS &amp; BI · FINANCIAL INTELLIGENCE</text>
+  <text x="56" y="132" fill="#FDF8F3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="35" font-weight="800" letter-spacing="-0.6">Executive BI &amp; Financial Analytics</text>
+  <text x="56" y="162" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">executive-bi-financial-analytics  ·  Mahogany Espresso &amp; Sovereign Gold</text>
+  <text x="56" y="206" fill="#C2A898" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">Mortgage portfolio LTV/DTI risk segmentation, underwriting process</text>
+  <text x="56" y="232" fill="#C2A898" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5">bottleneck analytics, high-value lead scoring, and semantic-layer YAML exports.</text>
+  <rect x="56" y="274" width="190" height="32" rx="8" fill="#231714" stroke="#D4AF37" stroke-opacity="0.42" stroke-width="1.1"/><text x="151.0" y="295" text-anchor="middle" fill="#FDF8F3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">LTV &amp; DTI Risk Bands</text>
+  <rect x="258" y="274" width="182" height="32" rx="8" fill="#231714" stroke="#D4AF37" stroke-opacity="0.42" stroke-width="1.1"/><text x="349.0" y="295" text-anchor="middle" fill="#FDF8F3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Process Bottlenecks</text>
+  <rect x="452" y="274" width="198" height="32" rx="8" fill="#231714" stroke="#D4AF37" stroke-opacity="0.42" stroke-width="1.1"/><text x="551.0" y="295" text-anchor="middle" fill="#FDF8F3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Semantic Layer Export</text>
+  <g transform="translate(815, 55)">
+    <rect x="0" y="0" width="330" height="245" rx="18" fill="#231714" fill-opacity="0.9" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="1.2"/>
+    <text x="24" y="34" fill="#C2A898" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">TELEMETRY &amp; SLO GATE</text>
+    <rect x="34" y="150" width="28" height="58" rx="6" fill="#6EE7B7" opacity="0.8"><animate attributeName="height" values="46;64;46" dur="2.8s" repeatCount="indefinite"/><animate attributeName="y" values="162;144;162" dur="2.8s" repeatCount="indefinite"/></rect>
+    <rect x="78" y="118" width="28" height="90" rx="6" fill="#6EE7B7" opacity="0.9"><animate attributeName="height" values="82;98;82" dur="3.1s" repeatCount="indefinite"/><animate attributeName="y" values="126;110;126" dur="3.1s" repeatCount="indefinite"/></rect>
+    <rect x="122" y="88" width="28" height="120" rx="6" fill="#D4AF37"><animate attributeName="height" values="110;128;110" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y" values="98;80;98" dur="2.6s" repeatCount="indefinite"/></rect>
+    <rect x="166" y="106" width="28" height="102" rx="6" fill="#D4AF37" opacity="0.85"><animate attributeName="height" values="94;110;94" dur="2.9s" repeatCount="indefinite"/><animate attributeName="y" values="114;98;114" dur="2.9s" repeatCount="indefinite"/></rect>
+    <rect x="210" y="138" width="28" height="70" rx="6" fill="#6EE7B7" opacity="0.75"/>
+    <rect x="254" y="164" width="28" height="44" rx="6" fill="#6EE7B7" opacity="0.55"/>
+    <line x1="24" y1="74" x2="306" y2="74" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+    <text x="304" y="67" text-anchor="end" fill="#D4AF37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SLO THRESHOLD</text>
+  </g>
+</svg>
